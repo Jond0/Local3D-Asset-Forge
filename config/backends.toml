@@ -1,0 +1,44 @@
+# Backends affichés dans l'interface. `module` = classe Python enregistrée ; les autres sont « Prochainement ».
+
+[backends.triposr]
+enabled = true
+workflow = "workflows/triposr_v1.api.json"
+model_file = "triposr_model_tf5.ckpt"
+
+[backends.instantmesh]
+display_name = "InstantMesh — Équilibré"
+note = "Prochainement"
+minimum_vram_gb = 12
+output = "OBJ / GLB"
+speed = "Moyen"
+quality = "Moyenne"
+pbr = false
+limitations = "Multi-vues générées : cohérence variable."
+
+[backends.spar3d]
+display_name = "SPAR3D — Détail"
+note = "Prochainement"
+minimum_vram_gb = 8
+output = "GLB"
+speed = "Rapide"
+quality = "Bonne"
+pbr = false
+limitations = "Licence Stability Community à vérifier."
+
+[backends.trellis2]
+enabled = true
+workflow = "workflows/trellis2_v1.api.json"
+model_file = "trellis_2_int8_convrot.safetensors"
+
+[backends.pixal3d_mv]
+enabled = true
+workflow = "workflows/trellis2_v1.api.json"
+model_file = "pixal3d_multiview_int8_convrot.safetensors"
+
+[backends.relief]
+enabled = true
+workflow = "workflows/relief_v1.api.json"
+model_file = "moge_3_vitl_fp16.safetensors"
+
+[backends.cad_parts]
+enabled = true

@@ -1,0 +1,132 @@
+{
+  "bb8dc4dc-6832-495c-a023-bef8f89f596d": {
+    "prompt": [
+      1,
+      "bb8dc4dc-6832-495c-a023-bef8f89f596d",
+      {
+        "1": {
+          "class_type": "LoadImage",
+          "_meta": {
+            "title": "L3D_INPUT_IMAGE"
+          },
+          "inputs": {
+            "image": "local3d_spike/02_champignon_rgba.png"
+          }
+        },
+        "2": {
+          "class_type": "InvertMask",
+          "_meta": {
+            "title": "L3D_ALPHA_TO_MASK"
+          },
+          "inputs": {
+            "mask": [
+              "1",
+              1
+            ]
+          }
+        },
+        "3": {
+          "class_type": "TripoSRModelLoader",
+          "_meta": {
+            "title": "L3D_MODEL"
+          },
+          "inputs": {
+            "model": "triposr_model_tf5.ckpt",
+            "chunk_size": 8192
+          }
+        },
+        "4": {
+          "class_type": "TripoSRSampler",
+          "_meta": {
+            "title": "L3D_SAMPLER"
+          },
+          "inputs": {
+            "model": [
+              "3",
+              0
+            ],
+            "reference_image": [
+              "1",
+              0
+            ],
+            "reference_mask": [
+              "2",
+              0
+            ],
+            "geometry_resolution": 256,
+            "threshold": 25.0
+          }
+        },
+        "5": {
+          "class_type": "TripoSRViewer",
+          "_meta": {
+            "title": "L3D_OUTPUT"
+          },
+          "inputs": {
+            "mesh": [
+              "4",
+              0
+            ]
+          }
+        }
+      },
+      {
+        "client_id": "7b9af520-ba8e-4e8b-a18b-ed779a17cea0",
+        "create_time": 1790862762524
+      },
+      [
+        "5"
+      ]
+    ],
+    "outputs": {
+      "5": {
+        "mesh": [
+          {
+            "filename": "meshsave_00001_.obj",
+            "type": "output",
+            "subfolder": ""
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "bb8dc4dc-6832-495c-a023-bef8f89f596d",
+            "timestamp": 1790862762525
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1",
+              "2"
+            ],
+            "prompt_id": "bb8dc4dc-6832-495c-a023-bef8f89f596d",
+            "timestamp": 1790862762526
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "bb8dc4dc-6832-495c-a023-bef8f89f596d",
+            "timestamp": 1790862768352
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "5": {
+        "node_id": "5",
+        "display_node": "5",
+        "parent_node": null,
+        "real_node_id": "5"
+      }
+    }
+  }
+}

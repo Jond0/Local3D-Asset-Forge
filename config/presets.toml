@@ -1,0 +1,203 @@
+# Pré-réglages fournis : image + générateur + traitement Blender en un clic (géométrie seule par défaut).
+# Pré-réglages personnels : %APPDATA%\Local3DAssetForge\presets.toml.
+# [presets.<id>] label, description, conseils, backend, blender_profile ; sous-tables image / params / mesh.
+[presets.ornement_relief]
+label = "Ornement / bas-relief (Relief depuis l'image)"
+description = "Ornements, rinceaux, médaillons, moulures, bas-reliefs : profondeur estimée pixel par pixel (MoGe-3), maillage fermé à dos plat, ~10 s ; budget 500 000 triangles adaptatif."
+conseils = "Vue de face, éclairage rasant doux qui révèle le relief, fond simple ou transparent, image nette et grande (agrandissement IA ×2 si l'objet fait moins de 1000 px)."
+backend = "relief"
+blender_profile = "relief_fin"
+
+[presets.ornement_relief.image]
+bg_mode = "ai"
+margin = 0.04
+size = 1024
+
+[presets.ornement_relief.params]
+relief_depth = 8.0
+base_thickness = 1.0
+smoothing = 0.6
+detail_boost = 0.5
+mesh_step = 1
+
+[presets.ornement_relief.mesh]
+poly_budget = 500000
+budget_method = "adaptive"
+
+[presets.essai_rapide]
+label = "Essai rapide (TripoSR)"
+description = "Itérer vite sur une idée : ~10 s par essai, couleurs de sommets, nettoyage standard."
+conseils = "PNG détouré de préférence, un seul objet entièrement visible."
+backend = "triposr"
+blender_profile = "standard"
+
+[presets.essai_rapide.image]
+bg_mode = "plain"
+margin = 0.15
+size = 512
+
+[presets.essai_rapide.params]
+geometry_resolution = 256
+threshold = 25.0
+
+[presets.triposr_qualite]
+label = "TripoSR qualité + réparation"
+description = "TripoSR en résolution 384, objet cadré à ~85 %, réparation légère (couleurs conservées)."
+conseils = "Comparez plusieurs seuils (20 / 25 / 30) : chaque run est nommé d'après ses réglages (run_NNN_res384_thr25)."
+backend = "triposr"
+blender_profile = "reparation_organique"
+
+[presets.triposr_qualite.image]
+bg_mode = "plain"
+margin = 0.08
+size = 512
+sharpen = 0.3
+
+[presets.triposr_qualite.params]
+geometry_resolution = 384
+threshold = 25.0
+
+[presets.ornement_volutes]
+label = "Ornement en ronde-bosse (TRELLIS.2)"
+description = "Formes fines, roulées, ajourées (volutes, rinceaux, ferronnerie) : TRELLIS.2 qualité élevée, coques internes supprimées, puis réparation + remaillage voxel fin + décimation + relief cuit en normal map et carte de hauteur, sans couleur (RAW et CLEAN conservées)."
+conseils = "Image : PNG à fond transparent, une seule forme entière, éclairage diffus, pas d'ombres dures ni de sol, vue de trois-quarts plutôt que de face, espaces visibles entre les rubans, détails fins assez épais à l'écran."
+backend = "trellis2"
+blender_profile = "reparation_organique"
+
+[presets.ornement_volutes.image]
+bg_mode = "ai"
+mask_grow = -1
+edge_feather = 0.6
+sharpen = 0.4
+margin = 0.08
+size = 1024
+
+[presets.ornement_volutes.params]
+quality = "élevée"
+target_resolution = 1536
+remesh_resolution = 1024
+crop_padding = 1.05
+sharpness = "très net"
+drop_inner_shells = true
+texture_size = 2048
+target_faces = 400000
+
+[presets.ornement_volutes.mesh]
+upright_relief = true
+repair = true
+cut_non_manifold = false
+preserve_attributes = false
+remesh_resolution = 600
+uv_unwrap = true
+bake_textures = true
+bake_resolution = 2048
+bake_normal = true
+bake_height = true
+poly_budget = 400000
+budget_method = "voxel_adaptive"
+
+[presets.organique_sculpture]
+label = "Sculpture / objet organique (TRELLIS.2)"
+description = "Statues, végétaux, créatures : TRELLIS.2 standard, réparation légère sans remaillage ; textures PBR conservées si elles ont été générées (option « Générer les textures »)."
+conseils = "Vue de trois-quarts, lumière douce ; évitez les reflets forts qui deviennent de la géométrie."
+backend = "trellis2"
+blender_profile = "reparation_organique"
+
+[presets.organique_sculpture.image]
+bg_mode = "ai"
+margin = 0.1
+size = 1024
+
+[presets.organique_sculpture.params]
+quality = "standard"
+target_resolution = 1024
+target_faces = 300000
+
+[presets.organique_sculpture.mesh]
+repair = true
+cut_non_manifold = true
+preserve_attributes = true
+remesh_mode = "none"
+poly_budget = 400000
+budget_method = "adaptive"
+
+[presets.objet_dur]
+label = "Objet dur / mécanique (TRELLIS.2)"
+description = "Mobilier, objets manufacturés, pièces mécaniques : arêtes plus franches (netteté « très net »), rendu Blender complet."
+conseils = "Privilégiez une vue où les faces principales sont visibles ; fond neutre, pas de perspective extrême."
+backend = "trellis2"
+blender_profile = "rendu_blender"
+
+[presets.objet_dur.image]
+bg_mode = "ai"
+margin = 0.1
+size = 1024
+sharpen = 0.5
+
+[presets.objet_dur.params]
+quality = "standard"
+target_resolution = 1024
+sharpness = "très net"
+target_faces = 200000
+
+[presets.objet_dur.mesh]
+poly_budget = 300000
+budget_method = "adaptive"
+
+[presets.decor_vj]
+label = "Décor VJ léger (TripoSR)"
+description = "Éléments à dupliquer ou animer en temps réel : TripoSR, décimation forte (~40 000 triangles)."
+conseils = "Silhouette lisible avant tout ; les détails fins seront perdus."
+backend = "triposr"
+blender_profile = "vj_leger"
+
+[presets.decor_vj.image]
+bg_mode = "plain"
+margin = 0.12
+size = 512
+
+[presets.decor_vj.params]
+geometry_resolution = 320
+threshold = 25.0
+
+[presets.asset_jeu]
+label = "Asset de jeu (TRELLIS.2 + retopologie)"
+description = "Prototype Godot / Unreal : TRELLIS.2 puis retopologie quads (~5 000 faces), UV et relief cuit en normal map 1024, sans couleur."
+conseils = "Résultat à vérifier : la retopologie automatique simplifie la silhouette fine."
+backend = "trellis2"
+blender_profile = "jeu_leger"
+
+[presets.asset_jeu.image]
+bg_mode = "ai"
+margin = 0.1
+size = 1024
+
+[presets.asset_jeu.params]
+quality = "standard"
+target_resolution = 1024
+target_faces = 150000
+
+[presets.multivues]
+label = "Multi-vues : face + côtés + dos (Pixal3D)"
+description = "Objet photographié ou rendu sous plusieurs angles : l'arrière et les profondeurs sont reconstruits au lieu d'être inventés. Haute résolution, maillage HD conservé, carte de hauteur."
+conseils = "Importez gauche / dos / droite dans « Vues supplémentaires » : même objet, même distance et même éclairage, fond simple, objet entier dans chaque vue."
+backend = "pixal3d_mv"
+blender_profile = "reparation_organique"
+
+[presets.multivues.image]
+bg_mode = "ai"
+margin = 0.08
+size = 1024
+
+[presets.multivues.params]
+quality = "standard"
+target_resolution = 1536
+remesh_resolution = 1024
+target_faces = 300000
+
+[presets.multivues.mesh]
+repair = true
+preserve_attributes = true
+bake_height = false
+poly_budget = 400000
+budget_method = "adaptive"

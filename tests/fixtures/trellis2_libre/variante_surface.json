@@ -1,0 +1,127 @@
+{
+ "50": {
+  "_meta": {
+   "title": "L3D_REMESH"
+  },
+  "class_type": "RemeshMesh",
+  "inputs": {
+   "band": 1.0,
+   "drop_small_components": 0.01,
+   "fix_poles": false,
+   "mesh": [
+    "901",
+    0
+   ],
+   "precluster_max_verts": 2000000,
+   "project_back": 0.0,
+   "resolution": 768,
+   "sign_mode": "udf",
+   "sign_mode.drop_enclosed_components": false,
+   "sign_mode.drop_inverted_components": false,
+   "sign_mode.qef": true,
+   "smooth_iters": 2
+  }
+ },
+ "51": {
+  "_meta": {
+   "title": "L3D_DECIMATE"
+  },
+  "class_type": "DecimateMesh",
+  "inputs": {
+   "mesh": [
+    "50",
+    0
+   ],
+   "placement_mode": "qem",
+   "placement_mode.clamp_v_to_edge": true,
+   "placement_mode.feature_edge_min_dihedral_deg": 30.0,
+   "placement_mode.feature_edge_quadric_weight": 20.0,
+   "placement_mode.line_quadric_weight": 1.0,
+   "target_face_count": 200000
+  }
+ },
+ "52": {
+  "_meta": {
+   "title": "L3D_SMOOTH_NORMALS"
+  },
+  "class_type": "MeshSmoothNormals",
+  "inputs": {
+   "crease_angle": 35.0,
+   "mesh": [
+    "51",
+    0
+   ]
+  }
+ },
+ "58": {
+  "_meta": {
+   "title": "L3D_FINAL_NORMALS"
+  },
+  "class_type": "MeshSmoothNormals",
+  "inputs": {
+   "crease_angle": 35.0,
+   "mesh": [
+    "52",
+    0
+   ]
+  }
+ },
+ "59": {
+  "_meta": {
+   "title": "L3D_OUTPUT"
+  },
+  "class_type": "SaveGLB",
+  "inputs": {
+   "filename_prefix": "local3d/trellis2",
+   "mesh": [
+    "58",
+    0
+   ]
+  }
+ },
+ "60": {
+  "_meta": {
+   "title": "L3D_OUTPUT_HD"
+  },
+  "class_type": "SaveGLB",
+  "inputs": {
+   "filename_prefix": "local3d/trellis2_hd",
+   "mesh": [
+    "50",
+    0
+   ]
+  }
+ },
+ "900": {
+  "_meta": {
+   "resolution": 1024,
+   "title": "L3D_LOAD_SURFACE"
+  },
+  "class_type": "Load3D",
+  "inputs": {
+   "height": 64,
+   "image": {
+    "camera_info": {},
+    "image": "example.png",
+    "mask": "example.png",
+    "model_3d_info": [],
+    "normal": "example.png",
+    "recording": ""
+   },
+   "model_file": "local3d_surface/trellis2_00001_.glb [output]",
+   "width": 64
+  }
+ },
+ "901": {
+  "_meta": {
+   "title": "L3D_SURFACE_MESH"
+  },
+  "class_type": "Get3DComponents",
+  "inputs": {
+   "model_3d": [
+    "900",
+    6
+   ]
+  }
+ }
+}

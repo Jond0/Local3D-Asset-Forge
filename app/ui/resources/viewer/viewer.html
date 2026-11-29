@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Viewer GLB</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #202328; font-family: "Segoe UI", sans-serif; }
+  #c { width: 100%; height: 100%; display: block; }
+  #hud { position: absolute; left: 10px; top: 8px; color: #e8e8e8; font-size: 12px; line-height: 1.5;
+         text-shadow: 0 1px 2px #000; pointer-events: none; white-space: pre; }
+  #msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+         color: #9aa0a6; font-size: 14px; pointer-events: none; }
+  .tag { position: absolute; bottom: 10px; padding: 3px 9px; border-radius: 5px; font-size: 12px; font-weight: 600;
+         background: rgba(22,24,28,.8); color: #e7e9ed; border: 1px solid #35c2e0; pointer-events: none; display: none; }
+  #tagA { left: 10px; } #tagB { right: 10px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="msg">Aucun modèle chargé</div>
+<div id="tagA" class="tag"></div><div id="tagB" class="tag"></div>
+<script src="three.min.js"></script>
+<script src="BufferGeometryUtils.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+"use strict";
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x202328);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.001, 1000);
+camera.position.set(1.6, 1.0, 1.6);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.screenSpacePanning = true;
+
+// Éclairage studio : hémisphère + key/fill/rim
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 4, 2); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-3, 2, 1); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(0, 3, -4); scene.add(rim);
+const grid = new THREE.GridHelper(4, 20, 0x555555, 0x3a3a3a); scene.add(grid);
+
+let model = null, compare = null, originalMaterials = new Map(), mode = "shaded", normalsHelper = [];
+let loadedToken = 0;
+// Chargements asynchrones : seul le DERNIER demandé est affiché. Sans ce garde, un modèle dont l'analyse finit
+// après un autre restait dans la scène (superposé au nouveau) lors de sélections rapides.
+let loadSeq = 0, compareSeq = 0;
+function disposeTree(root) {
+  root.traverse(o => { if (o.isMesh) { o.geometry.dispose();
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m && m.dispose()); } });
+}   // jeton du dernier modèle chargé (vignette : on attend le bon modèle)
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== w * renderer.getPixelRatio() || canvas.height !== h * renderer.getPixelRatio()) {
+    renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+  }
+}
+
+let needsFrame = false;   // modèle chargé pendant que le viewer était masqué : cadrer dès qu'il est visible
+function frame() {
+  if (!model) return;
+  if (canvas.clientWidth === 0 || canvas.clientHeight === 0) { needsFrame = true; return; }
+  needsFrame = false;
+  const box = new THREE.Box3().setFromObject(model);
+  if (compare) box.union(new THREE.Box3().setFromObject(compare));
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  const radius = Math.max(size.x, size.y, size.z) * 0.5 || 0.5;
+  controls.target.copy(center);
+  const dir = new THREE.Vector3(1, 0.6, 1).normalize();
+  camera.position.copy(center).addScaledVector(dir, radius * 3.2);
+  camera.near = radius / 100; camera.far = radius * 100; camera.updateProjectionMatrix();
+  grid.position.y = box.min.y;
+  grid.scale.setScalar(Math.max(radius, 0.25));
+}
+
+function setInfo(text) { document.getElementById("hud").textContent = text || ""; }
+
+function clearModel() {
+  clearCompare();
+  if (model) { scene.remove(model); }
+  normalsHelper.forEach(h => scene.remove(h)); normalsHelper = [];
+  model = null; originalMaterials.clear();
+}
+
+function loadGlbBase64(b64, info, yawDeg, token, done) {
+  const seq = ++loadSeq;
+  compareSeq++;   // une comparaison en cours de chargement est caduque
+  clearModel();
+  document.getElementById("msg").textContent = "Chargement…";
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(bytes.buffer, "", (gltf) => {
+    if (seq !== loadSeq) { disposeTree(gltf.scene); return; }   // dépassé par un chargement plus récent
+    clearModel();
+    model = gltf.scene;
+    if (yawDeg) model.rotation.y = yawDeg * Math.PI / 180;   // convention d'orientation du générateur
+    model.traverse(o => {
+      if (o.isMesh) {
+        // Couleur de sommets : GLTFLoader active vertexColors si COLOR_0 est présent.
+        if (o.geometry.attributes.color && o.material) { o.material.vertexColors = true; o.material.needsUpdate = true; }
+        if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+        originalMaterials.set(o, o.material);
+      }
+    });
+    scene.add(model);
+    frame();
+    setDoubleSide(doubleSideFlag);
+    applyMode(mode);
+    document.getElementById("msg").textContent = "";
+    setInfo(info);
+    loadedToken = token || 0;
+    if (done) done();
+  }, (err) => { document.getElementById("msg").textContent = "Erreur de lecture du GLB : " + err; });
+}
+
+// Paire A / B chargée dans l'ordre (B seulement une fois A en place) : RAW / CLEAN dans le même repère.
+function loadPairBase64(b64a, b64b, info, labelA, labelB, token) {
+  loadGlbBase64(b64a, info, 0, token, () => loadCompareBase64(b64b, labelA, labelB, 0));
+}
+
+function decode(b64) {
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+
+// Comparaison A/B : le modèle B est posé à droite de A, même scène, même caméra, même mode d'affichage.
+function loadCompareBase64(b64, labelA, labelB, yawDeg) {
+  const seq = ++compareSeq;
+  clearCompare();
+  if (!model) return;
+  new THREE.GLTFLoader().parse(decode(b64), "", (gltf) => {
+    if (seq !== compareSeq || !model) { disposeTree(gltf.scene); return; }
+    clearCompare();
+    compare = gltf.scene;
+    if (yawDeg) compare.rotation.y = yawDeg * Math.PI / 180;
+    compare.traverse(o => { if (o.isMesh) {
+      if (o.geometry.attributes.color && o.material) { o.material.vertexColors = true; o.material.needsUpdate = true; }
+      if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+      originalMaterials.set(o, o.material); } });
+    const a = new THREE.Box3().setFromObject(model);
+    scene.add(compare);
+    const b = new THREE.Box3().setFromObject(compare);
+    const gap = 0.15 * Math.max(a.max.x - a.min.x, b.max.x - b.min.x);
+    compare.position.x += a.max.x + gap - b.min.x;
+    compare.position.y += a.min.y - b.min.y;
+    compare.position.z += (a.min.z + a.max.z) / 2 - (b.min.z + b.max.z) / 2;
+    frame(); setDoubleSide(doubleSideFlag); applyMode(mode);
+    showTag("tagA", "A · " + labelA); showTag("tagB", "B · " + labelB);
+  }, (err) => { setInfo("Comparaison impossible : " + err); });
+}
+
+function clearCompare() {
+  if (compare) {
+    compare.traverse(o => { if (o.isMesh) originalMaterials.delete(o); });
+    scene.remove(compare); compare = null; frame();
+  }
+  showTag("tagA", ""); showTag("tagB", "");
+}
+
+function showTag(id, text) { const el = document.getElementById(id); el.textContent = text; el.style.display = text ? "block" : "none"; }
+
+function applyMode(m) {
+  mode = m;
+  normalsHelper.forEach(h => scene.remove(h)); normalsHelper = [];
+  if (!model) return;
+  [model, compare].filter(Boolean).forEach(root => root.traverse(o => {
+    if (!o.isMesh) return;
+    const orig = originalMaterials.get(o);
+    if (m === "wireframe") {
+      o.material = new THREE.MeshBasicMaterial({ color: 0x9fd3ff, wireframe: true });
+    } else if (m === "normals") {
+      o.material = new THREE.MeshNormalMaterial();
+    } else if (m === "orientation") {
+      // comme l'overlay « Face Orientation » de Blender : bleu = face avant, rouge = face arrière (envers)
+      o.material = new THREE.ShaderMaterial({
+        side: THREE.DoubleSide,
+        vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "varying vec3 vN; void main(){ float l = 0.45 + 0.55*abs(normalize(vN).z); vec3 c = gl_FrontFacing ? vec3(0.22,0.42,0.95) : vec3(0.92,0.18,0.18); gl_FragColor = vec4(c*l,1.0); }"
+      });
+    } else if (m === "clay") {
+      o.material = new THREE.MeshStandardMaterial({ color: 0xbbbbbb, roughness: 0.7 });
+    } else {
+      o.material = orig;
+    }
+  }));
+}
+
+let doubleSideFlag = false;
+function setDoubleSide(on) {
+  doubleSideFlag = !!on;
+  originalMaterials.forEach((mat) => {
+    (Array.isArray(mat) ? mat : [mat]).forEach(x => { x.side = on ? THREE.DoubleSide : THREE.FrontSide; x.needsUpdate = true; });
+  });
+}
+function setBackground(hex) { scene.background = new THREE.Color(hex); }
+function setGrid(visible) { grid.visible = !!visible; }
+function snapshot() { renderer.render(scene, camera); return canvas.toDataURL("image/png"); }
+// Vignette d'un run : sans grille ni comparaison, uniquement si le modèle attendu est chargé.
+function thumbnail(token) {
+  if (!model || compare || loadedToken !== token || canvas.clientWidth === 0) return "";
+  const g = grid.visible; grid.visible = false; frame(); renderer.render(scene, camera);
+  const url = canvas.toDataURL("image/png"); grid.visible = g; return url;
+}
+function resetView() { frame(); }
+
+function loop() { resize(); if (needsFrame && canvas.clientWidth > 0) frame(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>

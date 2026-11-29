@@ -1,0 +1,78 @@
+# Écran « Rapide » : un usage = tout le parcours en un clic (image → génération → Blender → pièces → export).
+# preset : pré-réglage de base (config/presets.toml : image, générateur, params, mesh) ; les sous-tables
+# image / params / mesh d'un usage complètent ou remplacent celles du pré-réglage.
+# categories : catégories de l'analyse IA de la photo (analysis_service) pour lesquelles cet usage est recommandé.
+# pieces : découpe en pièces (IA) ; murs_plans : murs reconstruits en grandes faces planes (après la découpe).
+# exports : formats écrits dans exports/<format>/ à la fin. Ordre = ordre d'affichage.
+
+[usages.batiment]
+label = "Bâtiment en pièces"
+description = "Maison, tour, décor : modèle léger, découpé en pièces nommées (toit, murs, portes, fenêtres…) rangées par collection dans le .blend ; murs lisses remplacés par de grandes faces planes."
+duree = "10 à 15 min"
+preset = "asset_jeu"
+blender_profile = "retopo_textures"
+pieces = true
+murs_plans = true
+exports = [".glb", ".fbx"]
+categories = ["architecture"]
+
+[usages.batiment.image]
+bg_mode = "ai"
+margin = 0.1
+size = 1024
+auto_contrast = true
+sharpen = 0.5
+denoise = 3
+
+[usages.batiment.params]
+quality = "standard"
+target_resolution = 1024
+target_faces = 200000
+sharpness = "net"
+remesh_resolution = 512   # réglage du run_016 (maison réussie) ; 768 : manque de VRAM à la décimation (12 Go)
+
+[usages.jeu]
+label = "Objet pour jeu (low-poly)"
+description = "Godot, Unity, Unreal : maillage léger en quads (~10 000 triangles), UV et relief cuit en normal map ; forme sans couleur (textures PBR : option du parcours complet, TRELLIS.2)."
+duree = "6 à 10 min"
+preset = "asset_jeu"
+pieces = false
+exports = [".glb", ".fbx"]
+categories = ["meuble", "contenant", "vehicule", "mecanique", "bijou"]
+
+[usages.rendu]
+label = "Objet détaillé pour rendu"
+description = "Rendu Blender (Cycles, Eevee) : tout le détail conservé (budget 800 000 triangles), arêtes nettes."
+duree = "5 à 8 min"
+preset = "objet_dur"
+pieces = false
+exports = [".glb"]
+categories = []
+
+[usages.organique]
+label = "Personnage, animal, sculpture"
+description = "Formes organiques : réparation légère ; forme sans couleur (textures PBR : option du parcours complet, TRELLIS.2)."
+duree = "5 à 8 min"
+preset = "organique_sculpture"
+pieces = false
+exports = [".glb", ".fbx"]
+categories = ["statue", "personnage", "animal", "vegetal", "autre"]
+
+[usages.relief]
+label = "Ornement / bas-relief"
+description = "Ornement, médaillon, moulure vus de face : relief au pixel près, dos plat, en une dizaine de secondes."
+duree = "1 à 2 min"
+preset = "ornement_relief"
+pieces = false
+exports = [".glb", ".stl"]
+categories = ["ornement", "relief"]
+
+[usages.impression]
+label = "Impression 3D"
+description = "Maillage fermé (étanche), sans couleur, prêt pour le trancheur : fichier STL."
+duree = "6 à 10 min"
+preset = "objet_dur"
+blender_profile = "impression_3d"
+pieces = false
+exports = [".stl"]
+categories = []

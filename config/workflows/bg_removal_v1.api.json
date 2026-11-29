@@ -1,0 +1,27 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "_meta": { "title": "L3D_INPUT_IMAGE" },
+    "inputs": { "image": "PLACEHOLDER.png" }
+  },
+  "2": {
+    "class_type": "LoadBackgroundRemovalModel",
+    "_meta": { "title": "L3D_BG_MODEL" },
+    "inputs": { "bg_removal_name": "birefnet.safetensors" }
+  },
+  "3": {
+    "class_type": "RemoveBackground",
+    "_meta": { "title": "L3D_BG_REMOVE" },
+    "inputs": { "bg_removal_model": ["2", 0], "image": ["1", 0] }
+  },
+  "4": {
+    "class_type": "MaskToImage",
+    "_meta": { "title": "L3D_MASK_TO_IMAGE" },
+    "inputs": { "mask": ["3", 0] }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "_meta": { "title": "L3D_OUTPUT" },
+    "inputs": { "images": ["4", 0], "filename_prefix": "local3d/bg_mask" }
+  }
+}

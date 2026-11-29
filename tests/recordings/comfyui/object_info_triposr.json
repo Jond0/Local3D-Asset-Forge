@@ -1,0 +1,228 @@
+{
+  "InvertMask": {
+    "input": {
+      "required": {
+        "mask": [
+          "MASK",
+          {}
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "mask"
+      ]
+    },
+    "is_input_list": false,
+    "output": [
+      "MASK"
+    ],
+    "output_is_list": [
+      false
+    ],
+    "output_name": [
+      "MASK"
+    ],
+    "output_tooltips": [
+      null
+    ],
+    "output_matchtypes": null,
+    "name": "InvertMask",
+    "display_name": "Invert Mask",
+    "description": "",
+    "python_module": "comfy_extras.nodes_mask",
+    "category": "image/mask",
+    "output_node": false,
+    "deprecated": false,
+    "experimental": false,
+    "dev_only": false,
+    "api_node": false,
+    "price_badge": null,
+    "search_aliases": [
+      "reverse mask",
+      "flip mask"
+    ],
+    "essentials_category": null,
+    "has_intermediate_output": false
+  },
+  "LoadImage": {
+    "input": {
+      "required": {
+        "image": [
+          [
+            "example.png"
+          ],
+          {
+            "image_upload": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "image"
+      ]
+    },
+    "is_input_list": false,
+    "output": [
+      "IMAGE",
+      "MASK"
+    ],
+    "output_is_list": [
+      false,
+      false
+    ],
+    "output_name": [
+      "IMAGE",
+      "MASK"
+    ],
+    "name": "LoadImage",
+    "display_name": "Load Image",
+    "description": "",
+    "python_module": "nodes",
+    "category": "image",
+    "output_node": false,
+    "has_intermediate_output": false,
+    "search_aliases": [
+      "load image",
+      "open image",
+      "import image",
+      "image input",
+      "upload image",
+      "read image",
+      "image loader"
+    ],
+    "essentials_category": "Basics"
+  },
+  "TripoSRModelLoader": {
+    "input": {
+      "required": {
+        "model": [
+          [
+            "triposr_model_tf5.ckpt"
+          ]
+        ],
+        "chunk_size": [
+          "INT",
+          {
+            "default": 8192,
+            "min": 1,
+            "max": 10000
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "model",
+        "chunk_size"
+      ]
+    },
+    "is_input_list": false,
+    "output": [
+      "TRIPOSR_MODEL"
+    ],
+    "output_is_list": [
+      false
+    ],
+    "output_name": [
+      "TRIPOSR_MODEL"
+    ],
+    "name": "TripoSRModelLoader",
+    "display_name": "TripoSR Model Loader",
+    "description": "",
+    "python_module": "custom_nodes.ComfyUI-Flowty-TripoSR",
+    "category": "Flowty TripoSR",
+    "output_node": false,
+    "has_intermediate_output": false,
+    "search_aliases": []
+  },
+  "TripoSRSampler": {
+    "input": {
+      "required": {
+        "model": [
+          "TRIPOSR_MODEL"
+        ],
+        "reference_image": [
+          "IMAGE"
+        ],
+        "geometry_resolution": [
+          "INT",
+          {
+            "default": 256,
+            "min": 128,
+            "max": 12288
+          }
+        ],
+        "threshold": [
+          "FLOAT",
+          {
+            "default": 25.0,
+            "min": 0.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "optional": {
+        "reference_mask": [
+          "MASK"
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "model",
+        "reference_image",
+        "geometry_resolution",
+        "threshold"
+      ],
+      "optional": [
+        "reference_mask"
+      ]
+    },
+    "is_input_list": false,
+    "output": [
+      "MESH"
+    ],
+    "output_is_list": [
+      false
+    ],
+    "output_name": [
+      "MESH"
+    ],
+    "name": "TripoSRSampler",
+    "display_name": "TripoSR Sampler",
+    "description": "",
+    "python_module": "custom_nodes.ComfyUI-Flowty-TripoSR",
+    "category": "Flowty TripoSR",
+    "output_node": false,
+    "has_intermediate_output": false,
+    "search_aliases": []
+  },
+  "TripoSRViewer": {
+    "input": {
+      "required": {
+        "mesh": [
+          "MESH"
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "mesh"
+      ]
+    },
+    "is_input_list": false,
+    "output": [],
+    "output_is_list": [],
+    "output_name": [],
+    "name": "TripoSRViewer",
+    "display_name": "TripoSR Viewer",
+    "description": "",
+    "python_module": "custom_nodes.ComfyUI-Flowty-TripoSR",
+    "category": "Flowty TripoSR",
+    "output_node": true,
+    "has_intermediate_output": false,
+    "search_aliases": []
+  }
+}

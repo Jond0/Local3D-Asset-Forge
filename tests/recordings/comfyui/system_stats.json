@@ -1,0 +1,60 @@
+{
+  "system": {
+    "os": "win32",
+    "ram_total": 33488441344,
+    "ram_free": 13026627584,
+    "comfyui_version": "0.38.0",
+    "required_frontend_version": "1.53.6",
+    "installed_templates_version": "0.11.70",
+    "required_templates_version": "0.11.70",
+    "comfy_package_versions": [
+      {
+        "name": "comfyui-frontend-package",
+        "installed": "1.53.6",
+        "required": "1.53.6"
+      },
+      {
+        "name": "comfyui-workflow-templates",
+        "installed": "0.11.70",
+        "required": "0.11.70"
+      },
+      {
+        "name": "comfyui-embedded-docs",
+        "installed": "0.5.12",
+        "required": "0.5.12"
+      },
+      {
+        "name": "comfy-kitchen",
+        "installed": "0.2.36",
+        "required": "0.2.36"
+      },
+      {
+        "name": "comfy-aimdo",
+        "installed": "0.5.5",
+        "required": "0.5.5"
+      }
+    ],
+    "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "pytorch_version": "2.14.0+cu130",
+    "embedded_python": true,
+    "deploy_environment": "local-portable",
+    "argv": [
+      "ComfyUI/main.py",
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "8188"
+    ]
+  },
+  "devices": [
+    {
+      "name": "cuda:0 NVIDIA GeForce RTX 4070 : cudaMallocAsync",
+      "type": "cuda",
+      "index": 0,
+      "vram_total": 12878086144,
+      "vram_free": 9911628344,
+      "torch_vram_total": 1711276032,
+      "torch_vram_free": 25653816
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "1": {"class_type": "LoadImage", "_meta": {"title": "L3D_INPUT_IMAGE"}, "inputs": {"image": "PLACEHOLDER.png"}},
+  "2": {"class_type": "CheckpointLoaderSimple", "_meta": {"title": "L3D_SAM_MODEL"}, "inputs": {"ckpt_name": "sam3.1_multiplex_fp16.safetensors"}},
+  "3": {"class_type": "CLIPTextEncode", "_meta": {"title": "L3D_SAM_PROMPT"}, "inputs": {"text": "PLACEHOLDER", "clip": ["2", 1]}},
+  "4": {"class_type": "SAM3_Detect", "_meta": {"title": "L3D_SAM_DETECT"},
+        "inputs": {"model": ["2", 0], "image": ["1", 0], "conditioning": ["3", 0], "threshold": 0.4,
+                   "refine_iterations": 2, "individual_masks": true}},
+  "5": {"class_type": "MaskToImage", "_meta": {"title": "L3D_MASK_TO_IMAGE"}, "inputs": {"mask": ["4", 0]}},
+  "6": {"class_type": "SaveImage", "_meta": {"title": "L3D_OUTPUT"}, "inputs": {"images": ["5", 0], "filename_prefix": "local3d/parts/mask"}}
+}

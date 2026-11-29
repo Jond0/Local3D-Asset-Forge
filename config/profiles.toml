@@ -1,0 +1,283 @@
+# Profils de post-traitement Blender. Aucun ne promet une topologie parfaite.
+# Budget de polygones : poly_budget (triangles) + budget_method :
+#   adaptive (décimation adaptative QEM, depuis le maillage HD si disponible) · voxel_adaptive (voxel fermé
+#   puis adaptatif) · quad (QuadriFlow, ~budget/2 quads) · none. Aucune couleur cuite (bake_color = false) :
+#   seule une normal map peut être cuite (relief du maillage HD) pour les profils légers.
+[defaults]
+symmetrize = "none"
+true_displacement = false
+project_source = false
+proj_angle = 60.0
+proj_offset_x = 0.0
+proj_offset_y = 0.0
+proj_scale = 1.0
+proj_strength = 1.0
+bake_height = false
+render_subdiv = 2
+upright_relief = false
+flat_back = false
+flat_back_depth = 0.6
+repair = false
+preserve_attributes = false
+merge_ratio = 1e-05
+cut_non_manifold = false
+remesh_mode = "none"
+remesh_resolution = 200
+quad_target_faces = 8000
+fill_holes = false
+fill_holes_max_sides = 64
+smooth_iterations = 0
+uv_unwrap = false
+uv_angle_deg = 66.0
+uv_margin = 0.01
+bake_textures = false
+bake_resolution = 2048
+bake_normal = true
+poly_budget = 0
+budget_method = "adaptive"
+use_hd_source = true
+bake_color = false
+conservative_clean = false
+conservative_delete_loose = true
+conservative_merge = false
+conservative_dissolve = false
+conservative_reorient = false
+apply_shading = true
+
+[profiles.nettoyage_conservateur]
+label = "Nettoyage conservateur"
+description = "Diagnostic avant / après sur une copie CLEAN ; par défaut, seule la géométrie sans faces (arêtes et sommets isolés) est supprimée, et cette opération est annulée si elle créait un défaut. Aucune soudure de sommets, aucune réorientation des faces, ombrage gardé tel qu'importé, aucune pièce supprimée, aucun trou bouché, ni décimation, ni remaillage, ni lissage. Fusion, dissolution des dégénérés et réorientation : opérations explicites. Un CLEAN identique au RAW est un résultat valide."
+warning = ""
+rename = true
+conservative_clean = true
+conservative_delete_loose = true
+conservative_merge = false
+conservative_dissolve = false
+conservative_reorient = false
+merge_ratio = 1e-06
+recalculate_normals = false
+apply_shading = false
+auto_smooth = false
+remove_small_components = false
+small_component_ratio = 0.0
+repair = false
+fill_holes = false
+smooth_iterations = 0
+remesh_mode = "none"
+decimation_enabled = false
+decimation_target_triangles = 0
+poly_budget = 0
+budget_method = "none"
+create_preview_scene = true
+create_ground_plane = false
+render_preview = true
+
+[profiles.rapide]
+label = "Rapide"
+description = "Prévisualisation et essais : normales, transforms, matériau. Aucune décimation."
+warning = ""
+rename = true
+recalculate_normals = true
+auto_smooth = false
+remove_small_components = false
+small_component_ratio = 0.0
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = false
+render_preview = true
+poly_budget = 0
+budget_method = "none"
+
+[profiles.standard]
+label = "Standard"
+description = "Premier nettoyage : renommage, normales, lissage, fragments supprimés ; budget 300 000 triangles (décimation adaptative depuis le maillage HD)."
+warning = ""
+rename = true
+recalculate_normals = true
+auto_smooth = true
+auto_smooth_angle_deg = 40.0
+remove_small_components = true
+small_component_ratio = 0.002
+decimation_enabled = true
+decimation_target_triangles = 150000
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+poly_budget = 300000
+budget_method = "adaptive"
+
+[profiles.vj_leger]
+label = "VJ léger"
+description = "Décor animé / temps réel : 40 000 triangles adaptatifs + normal map cuite depuis le maillage HD (le relief fin reste visible)."
+warning = "Ce profil peut réduire les détails et dégrader la silhouette."
+rename = true
+recalculate_normals = true
+auto_smooth = true
+auto_smooth_angle_deg = 40.0
+remove_small_components = true
+small_component_ratio = 0.005
+decimation_enabled = true
+decimation_target_triangles = 40000
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+poly_budget = 40000
+budget_method = "adaptive"
+uv_unwrap = true
+bake_textures = true
+bake_normal = true
+bake_resolution = 2048
+
+[profiles.jeu_leger]
+label = "Jeu léger"
+description = "Prototype de jeu : retopologie quads (~5 000 quads = 10 000 triangles), UV, normal map cuite depuis le maillage HD."
+warning = "Retopologie automatique : la silhouette fine peut être simplifiée ; vérifiez UV et topologie."
+remesh_mode = "quadriflow"
+remesh_resolution = 160
+quad_target_faces = 5000
+fill_holes = true
+uv_unwrap = true
+bake_textures = true
+bake_resolution = 1024
+rename = true
+recalculate_normals = true
+auto_smooth = true
+auto_smooth_angle_deg = 35.0
+remove_small_components = true
+small_component_ratio = 0.005
+decimation_enabled = true
+decimation_target_triangles = 20000
+create_preview_scene = false
+create_ground_plane = false
+render_preview = true
+poly_budget = 10000
+budget_method = "quad"
+bake_normal = true
+
+[profiles.rendu_blender]
+label = "Rendu Blender"
+description = "Rendu Cycles / Eevee / Octane : budget 800 000 triangles répartis selon le détail (adaptatif depuis le maillage HD), scène studio."
+warning = ""
+rename = true
+recalculate_normals = true
+auto_smooth = true
+auto_smooth_angle_deg = 45.0
+remove_small_components = false
+small_component_ratio = 0.0
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+poly_budget = 800000
+budget_method = "adaptive"
+
+[profiles.retopo_textures]
+label = "Retopologie quads (précis)"
+description = "Maillage quads propre (~20 000 quads), UV dépliées, relief du maillage HD cuit en normal map. Le maillage d'origine reste dans le .blend (masqué)."
+warning = "Plus long (cuisson Cycles). Les détails très fins sont portés par la normal map, pas par la géométrie."
+rename = true
+recalculate_normals = true
+auto_smooth = false
+remove_small_components = true
+small_component_ratio = 0.002
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+remesh_mode = "quadriflow"
+remesh_resolution = 256
+quad_target_faces = 20000
+fill_holes = true
+smooth_iterations = 1
+uv_unwrap = true
+bake_textures = true
+bake_resolution = 2048
+bake_normal = true
+poly_budget = 40000
+budget_method = "quad"
+
+[profiles.reparation_organique]
+label = "Réparation organique IA"
+description = "Mesh IA fin, roulé ou ajouré (volutes, ornements, végétal) : copies RAW et CLEAN, fusion par distance très faible, suppression des éléments isolés et des faces dégénérées, petits trous bouchés, normales vers l'extérieur, rapport avant / après. Couleurs et UV conservées. Remaillage voxel seulement si vous le choisissez."
+warning = ""
+rename = true
+recalculate_normals = true
+auto_smooth = true
+auto_smooth_angle_deg = 40.0
+remove_small_components = true
+small_component_ratio = 0.001
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+repair = true
+preserve_attributes = true
+merge_ratio = 1e-05
+cut_non_manifold = true
+fill_holes = true
+fill_holes_max_sides = 32
+remesh_mode = "none"
+remesh_resolution = 300
+poly_budget = 400000
+budget_method = "adaptive"
+
+[profiles.impression_3d]
+label = "Impression 3D (fermé)"
+description = "Maillage étanche pour l'impression : remaillage voxel (fermé, sans surfaces doubles) puis budget 400 000 triangles adaptatif. Géométrie seule."
+warning = "Le voxel lisse les détails plus fins que sa résolution."
+rename = true
+recalculate_normals = true
+auto_smooth = false
+remove_small_components = true
+small_component_ratio = 0.002
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+repair = true
+preserve_attributes = false
+remesh_resolution = 600
+poly_budget = 400000
+budget_method = "voxel_adaptive"
+
+[profiles.relief_fin]
+label = "Relief fin (bas-relief)"
+description = "Pour « Relief depuis l'image » : maillage déjà fermé ; budget 500 000 triangles adaptatif (les ciselures gardent la densité, le fond plat est allégé)."
+warning = ""
+rename = true
+recalculate_normals = true
+auto_smooth = false
+remove_small_components = false
+small_component_ratio = 0.0
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = false
+render_preview = true
+poly_budget = 500000
+budget_method = "adaptive"
+use_hd_source = false
+
+[profiles.pieces_cao]
+label = "Pièces CAO (séparées, arêtes vives)"
+description = "Générateur « Objet manufacturé » : chaque pièce reste un objet Blender nommé ; aucune fusion de pièces, aucun remaillage ; faces planes regroupées en polygones (dissolution limitée sous 1°, pour un Biseau libre) ; arêtes vives (lissage seulement sous 30°), matériau commun éditable, aperçu, .blend et GLB."
+warning = ""
+rename = true
+recalculate_normals = false
+auto_smooth = true
+auto_smooth_angle_deg = 30.0
+planar_dissolve_deg = 1.0
+remove_small_components = false
+small_component_ratio = 0.0
+decimation_enabled = false
+decimation_target_triangles = 0
+create_preview_scene = true
+create_ground_plane = true
+render_preview = true
+poly_budget = 0
+budget_method = "none"

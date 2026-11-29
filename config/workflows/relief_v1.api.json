@@ -1,0 +1,11 @@
+{
+  "1": {"class_type": "LoadImage", "_meta": {"title": "L3D_INPUT_IMAGE"}, "inputs": {"image": "PLACEHOLDER.png"}},
+  "2": {"class_type": "LoadMoGeModel", "_meta": {"title": "L3D_MOGE_MODEL"}, "inputs": {"model_name": "moge_3_vitl_fp16.safetensors"}},
+  "3": {"class_type": "MoGeInference", "_meta": {"title": "L3D_MOGE"},
+        "inputs": {"moge_model": ["2", 0], "image": ["1", 0], "resolution_level": 9, "fov_x_degrees": 0.0,
+                   "batch_size": 1, "force_projection": true, "apply_mask": false, "refine_steps": 3}},
+  "4": {"class_type": "MoGeRender", "_meta": {"title": "L3D_DEPTH"}, "inputs": {"moge_geometry": ["3", 0], "output": "depth"}},
+  "5": {"class_type": "SaveImageAdvanced", "_meta": {"title": "L3D_OUTPUT"},
+        "inputs": {"images": ["4", 0], "filename_prefix": "local3d/relief_depth", "format": "exr",
+                   "format.bit_depth": "32-bit float", "format.input_color_space": "linear"}}
+}

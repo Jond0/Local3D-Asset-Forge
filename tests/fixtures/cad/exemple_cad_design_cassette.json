@@ -1,0 +1,714 @@
+{
+ "schema": "local3d.cad_design",
+ "version": 1,
+ "design_id": "3b36e8ed5cf541bda7c2c465344da19a",
+ "revision": 1,
+ "revision_precedente": null,
+ "cree_le": "2026-10-16T18:30:25+02:00",
+ "changements": [],
+ "source": {
+  "selection": "source de l'étape Image (image préparée)",
+  "fichier_projet": "source/prepared/test2_4_rgba_1024_5.png",
+  "fichier": "input.png",
+  "sha256": "7f3dd6305b162da6ed340157ced85e2a5a1a0a1ce9d19c739955059a572f486d",
+  "dimensions_px": [
+   1024,
+   1024
+  ],
+  "mode": "RGBA",
+  "masque": {
+   "methode": "alpha",
+   "seuil_alpha": 127,
+   "part_transparente": 0.608
+  }
+ },
+ "analyse": {
+  "algorithme": "planche_hierarchie",
+  "version": 2,
+  "parametres": {
+   "tolerance_contour": {
+    "valeur_relative": 0.0025,
+    "reference": "L (longueur)",
+    "formule": "tol_rel · L",
+    "valeur_effective_px": 2.05,
+    "bornes_px": [
+     0.5,
+     50
+    ]
+   },
+   "fermeture": {
+    "valeur_relative": 0.002,
+    "reference": "L (longueur)",
+    "formule": "round(closing_rel · L) itérations",
+    "valeur_effective_px": 2,
+    "bornes_px": [
+     0,
+     10
+    ]
+   },
+   "aire_min_piece": {
+    "valeur_relative": 0.0004,
+    "reference": "L² (aire)",
+    "formule": "min_piece_rel · L²",
+    "valeur_effective_px": 269.0,
+    "bornes_px": [
+     4,
+     null
+    ]
+   },
+   "aire_min_ouverture": {
+    "valeur_relative": 6e-05,
+    "reference": "L² (aire de la région de l'ouverture, îlots compris)",
+    "formule": "min_hole_rel · L²",
+    "valeur_effective_px": 40.3,
+    "bornes_px": [
+     4,
+     null
+    ]
+   },
+   "redressement_deg": {
+    "valeur": 4.0,
+    "reference": "angle (sans échelle)"
+   },
+   "connexite": "8 (pièces) ; ouvertures = trous remplis (fond 4-connexe)",
+   "boite_reference": "composantes du premier plan brut d'aire ≥ 0.1% du premier plan"
+  },
+  "exclusions": {
+   "pieces_trop_petites": {
+    "nombre": 0,
+    "regle": "aire < 269 px (min_piece_rel · L²)",
+    "plus_grandes_px": []
+   },
+   "ilots": [],
+   "ilots_nombre": 0,
+   "ouvertures_ignorees": [],
+   "ouvertures_ignorees_nombre": 0,
+   "contours_degeneres": []
+  },
+  "ambiguites": [],
+  "zones": {
+   "total": 1,
+   "pieces": 1,
+   "ouvertures": 9
+  }
+ },
+ "repere": {
+  "origine": "coin bas-gauche de la boîte de référence",
+  "axes": "x droite, y haut, z vers l'observateur",
+  "boite_reference_px": [
+   101.5,
+   251.5,
+   921.5,
+   771.5
+  ],
+  "longueur_reference_px": 820.0,
+  "echelle": 0.0012195121951219512,
+  "unite": "relative",
+  "definition_unite": "1 = L, plus grand côté de la boîte de référence de la planche",
+  "transformation": "X = (x_px − x0)·échelle·f ; Y = (y1 − y_px)·échelle·f ; f = 1 sans calibration"
+ },
+ "calibration": null,
+ "epaisseur": {
+  "globale": {
+   "valeur": 0.06,
+   "unite": "relative",
+   "provenance": "estimee",
+   "regle": "6 % de L, identique pour toutes les pièces"
+  },
+  "par_piece": {}
+ },
+ "pieces": [
+  {
+   "id": "P1",
+   "contour_exterieur": "P1.ext",
+   "ouvertures": [
+    "P1.o1",
+    "P1.o2",
+    "P1.o3",
+    "P1.o4",
+    "P1.o5",
+    "P1.o6",
+    "P1.o7",
+    "P1.o8",
+    "P1.o9"
+   ],
+   "inclus_dans": null,
+   "niveau": 0,
+   "signature": "0.498,0.317,0.61156",
+   "mesures_px": {
+    "aire": 411214
+   }
+  }
+ ],
+ "contours": [
+  {
+   "id": "P1.ext",
+   "role": "exterieur",
+   "piece": "P1",
+   "parent": null,
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      785.0,
+      771.5
+     ],
+     [
+      241.0,
+      771.5
+     ],
+     [
+      129.0,
+      771.5
+     ],
+     [
+      115.0,
+      762.5
+     ],
+     [
+      106.5,
+      748.0
+     ],
+     [
+      106.5,
+      723.0
+     ],
+     [
+      101.5,
+      713.0
+     ],
+     [
+      101.5,
+      607.0
+     ],
+     [
+      107.5,
+      577.0
+     ],
+     [
+      107.5,
+      271.0
+     ],
+     [
+      110.5,
+      261.0
+     ],
+     [
+      124.0,
+      251.5
+     ],
+     [
+      197.0,
+      251.5
+     ],
+     [
+      870.0,
+      251.5
+     ],
+     [
+      903.0,
+      258.5
+     ],
+     [
+      913.0,
+      263.5
+     ],
+     [
+      919.5,
+      272.0
+     ],
+     [
+      921.5,
+      281.0
+     ],
+     [
+      921.5,
+      544.0
+     ],
+     [
+      921.5,
+      679.0
+     ],
+     [
+      918.5,
+      719.0
+     ],
+     [
+      914.5,
+      729.0
+     ],
+     [
+      914.5,
+      755.0
+     ],
+     [
+      907.0,
+      765.5
+     ],
+     [
+      895.0,
+      770.5
+     ]
+    ]
+   },
+   "aire_px": 411214
+  },
+  {
+   "id": "P1.o1",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      308.0,
+      502.5
+     ],
+     [
+      304.5,
+      491.0
+     ],
+     [
+      310.0,
+      487.5
+     ],
+     [
+      314.5,
+      497.0
+     ]
+    ]
+   },
+   "aire_px": 104
+  },
+  {
+   "id": "P1.o2",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      679.0,
+      534.5
+     ],
+     [
+      664.0,
+      530.5
+     ],
+     [
+      658.5,
+      526.0
+     ],
+     [
+      661.5,
+      519.0
+     ],
+     [
+      656.0,
+      512.5
+     ],
+     [
+      644.5,
+      509.0
+     ],
+     [
+      642.5,
+      494.0
+     ],
+     [
+      652.5,
+      488.0
+     ],
+     [
+      653.5,
+      480.0
+     ],
+     [
+      647.5,
+      475.0
+     ],
+     [
+      659.0,
+      462.5
+     ],
+     [
+      665.0,
+      459.5
+     ],
+     [
+      668.0,
+      465.5
+     ],
+     [
+      673.0,
+      466.5
+     ],
+     [
+      679.0,
+      464.5
+     ],
+     [
+      687.0,
+      455.5
+     ],
+     [
+      703.5,
+      462.0
+     ],
+     [
+      701.5,
+      472.0
+     ],
+     [
+      706.0,
+      477.5
+     ],
+     [
+      714.0,
+      476.5
+     ],
+     [
+      718.5,
+      480.0
+     ],
+     [
+      721.5,
+      496.0
+     ],
+     [
+      711.5,
+      500.0
+     ],
+     [
+      710.5,
+      511.0
+     ],
+     [
+      715.5,
+      515.0
+     ],
+     [
+      705.0,
+      525.5
+     ],
+     [
+      698.0,
+      529.5
+     ],
+     [
+      693.0,
+      523.5
+     ],
+     [
+      687.0,
+      523.5
+     ],
+     [
+      682.5,
+      526.0
+     ]
+    ]
+   },
+   "aire_px": 4075
+  },
+  {
+   "id": "P1.o3",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      374.0,
+      518.5
+     ],
+     [
+      370.5,
+      515.0
+     ],
+     [
+      379.5,
+      498.0
+     ],
+     [
+      375.5,
+      488.0
+     ],
+     [
+      381.0,
+      481.5
+     ],
+     [
+      384.5,
+      487.0
+     ],
+     [
+      381.5,
+      497.0
+     ],
+     [
+      383.5,
+      502.0
+     ]
+    ]
+   },
+   "aire_px": 211
+  },
+  {
+   "id": "P1.o4",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      347.0,
+      530.5
+     ],
+     [
+      335.5,
+      528.0
+     ],
+     [
+      341.0,
+      523.5
+     ],
+     [
+      355.0,
+      521.5
+     ],
+     [
+      357.5,
+      524.0
+     ],
+     [
+      356.0,
+      529.5
+     ]
+    ]
+   },
+   "aire_px": 139
+  },
+  {
+   "id": "P1.o5",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      407.0,
+      732.5
+     ],
+     [
+      393.0,
+      731.5
+     ],
+     [
+      386.5,
+      724.0
+     ],
+     [
+      386.5,
+      718.0
+     ],
+     [
+      392.0,
+      714.5
+     ],
+     [
+      412.0,
+      716.5
+     ],
+     [
+      415.5,
+      725.0
+     ]
+    ]
+   },
+   "aire_px": 440
+  },
+  {
+   "id": "P1.o6",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      625.0,
+      735.5
+     ],
+     [
+      613.5,
+      735.5
+     ],
+     [
+      610.5,
+      732.0
+     ],
+     [
+      611.5,
+      722.0
+     ],
+     [
+      619.0,
+      716.5
+     ],
+     [
+      633.0,
+      716.5
+     ],
+     [
+      636.5,
+      725.0
+     ]
+    ]
+   },
+   "aire_px": 409
+  },
+  {
+   "id": "P1.o7",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      323.0,
+      747.5
+     ],
+     [
+      312.0,
+      744.5
+     ],
+     [
+      305.5,
+      734.0
+     ],
+     [
+      305.5,
+      730.0
+     ],
+     [
+      314.0,
+      723.5
+     ],
+     [
+      328.0,
+      726.5
+     ],
+     [
+      334.5,
+      735.0
+     ],
+     [
+      335.5,
+      741.0
+     ]
+    ]
+   },
+   "aire_px": 528
+  },
+  {
+   "id": "P1.o8",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      625.0,
+      743.5
+     ],
+     [
+      613.5,
+      740.0
+     ],
+     [
+      625.0,
+      737.5
+     ],
+     [
+      627.5,
+      740.0
+     ]
+    ]
+   },
+   "aire_px": 68
+  },
+  {
+   "id": "P1.o9",
+   "role": "ouverture",
+   "piece": "P1",
+   "parent": "P1.ext",
+   "provenance": "mesuree_px",
+   "forme": {
+    "type": "polygone",
+    "points_px": [
+     [
+      698.0,
+      749.5
+     ],
+     [
+      687.5,
+      745.0
+     ],
+     [
+      690.5,
+      734.0
+     ],
+     [
+      700.0,
+      726.5
+     ],
+     [
+      712.0,
+      726.5
+     ],
+     [
+      716.5,
+      731.0
+     ],
+     [
+      712.5,
+      739.0
+     ],
+     [
+      703.0,
+      748.5
+     ]
+    ]
+   },
+   "aire_px": 465
+  }
+ ],
+ "assemblage": {
+  "groupes": []
+ },
+ "construction": {
+  "nom": "extrusion_profils",
+  "version": 2
+ },
+ "moteur_a_la_creation": {
+  "cadquery": "2.8.0",
+  "ocp": "7.9.3.1"
+ }
+}

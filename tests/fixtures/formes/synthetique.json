@@ -1,0 +1,80 @@
+{
+ "plaque": {
+  "type": "rectangle",
+  "centre": [
+   400,
+   250
+  ],
+  "largeur": 600,
+  "hauteur": 340,
+  "angle": 0,
+  "rayon_coin": 30
+ },
+ "trou": {
+  "type": "ellipse",
+  "centre": [
+   250,
+   230
+  ],
+  "rx": 50,
+  "ry": 50,
+  "angle": 0
+ },
+ "ellipse_sombre": {
+  "type": "ellipse",
+  "centre": [
+   520,
+   190
+  ],
+  "rx": 80,
+  "ry": 38,
+  "angle": 20
+ },
+ "rectangle_clair": {
+  "type": "rectangle",
+  "centre": [
+   530,
+   345
+  ],
+  "largeur": 170,
+  "hauteur": 70,
+  "angle": 0,
+  "rayon_coin": 0
+ },
+ "marques": [
+  [
+   140,
+   352,
+   158,
+   380
+  ],
+  [
+   170,
+   352,
+   188,
+   380
+  ],
+  [
+   200,
+   352,
+   218,
+   380
+  ],
+  [
+   230,
+   352,
+   248,
+   380
+  ]
+ ],
+ "cercle_invisible": {
+  "type": "ellipse",
+  "centre": [
+   330,
+   360
+  ],
+  "rx": 26,
+  "ry": 26,
+  "angle": 0
+ }
+}

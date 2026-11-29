@@ -1,0 +1,18 @@
+# Valeurs par défaut de la configuration machine (surchargées par %APPDATA%\Local3DAssetForge\config.toml).
+[machine]
+comfyui_url = "http://127.0.0.1:8188"
+comfyui_root = ""
+comfyui_launch_enabled = false
+projects_root = ""
+job_timeout_s = 900
+blender_timeout_s = 900
+free_vram_after_generation = false
+open_blender_after_processing = false
+
+[image]
+prepared_size = 512
+margin_ratio = 0.15            # marge autour de l'objet (fraction du côté)
+min_resolution = 256
+low_coverage_ratio = 0.25      # avertissement si l'objet occupe moins de 25 % de l'image
+dark_mean_threshold = 40       # luminance moyenne (0-255) de l'objet
+blur_edge_threshold = 150.0    # percentile 99,5 du gradient de Sobel (net ≈ 400, flou 4 px ≈ 140)

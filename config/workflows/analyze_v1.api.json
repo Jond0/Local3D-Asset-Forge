@@ -1,0 +1,9 @@
+{
+  "1": {"class_type": "LoadImage", "_meta": {"title": "L3D_INPUT_IMAGE"}, "inputs": {"image": "PLACEHOLDER.png"}},
+  "2": {"class_type": "CLIPLoader", "_meta": {"title": "L3D_VLM"},
+        "inputs": {"clip_name": "qwen3vl_4b_fp8_scaled.safetensors", "type": "stable_diffusion", "device": "default"}},
+  "3": {"class_type": "TextGenerate", "_meta": {"title": "L3D_ANALYZE"},
+        "inputs": {"clip": ["2", 0], "image": ["1", 0], "prompt": "PROMPT", "max_length": 700,
+                   "sampling_mode": "off", "thinking": false, "use_default_template": true}},
+  "4": {"class_type": "PreviewAny", "_meta": {"title": "L3D_OUTPUT"}, "inputs": {"source": ["3", 0]}}
+}

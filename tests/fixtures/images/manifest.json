@@ -1,0 +1,10 @@
+{
+  "01_suzanne_rgba.png": {
+    "sha256": "46267c4c724bb9d4d5cb71b22982ee59712afee2bca6a2ee5fb6419cea8903d1",
+    "source": "rendu Blender (spike/make_test_images.py), libre de droits"
+  },
+  "02_champignon_rgba.png": {
+    "sha256": "ba0a0ae326084e03a00e138c3a2b5efdffca6433c437b45f5c734f279dd39540",
+    "source": "rendu Blender (spike/make_test_images.py), libre de droits"
+  }
+}

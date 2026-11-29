@@ -1,0 +1,21 @@
+name: Idée
+description: Proposer une amélioration
+labels: ["idée"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Quelle est votre idée ?
+      description: Décrivez le besoin plutôt que la solution.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes ou contexte
+      description: Quelle photo ou quel réglage, quel mode utilisé (Rapide, Précis, Formes CAO...).
+  - type: textarea
+    id: rapport
+    attributes:
+      label: Rapport
+      description: "Dans l'application, menu Aide › Signaler un problème..., puis glissez ici le zip généré (il est anonymisé : chemins, noms d'utilisateur et d'ordinateur, adresses réseau masqués)."

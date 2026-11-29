@@ -1,0 +1,21 @@
+name: Bug
+description: Quelque chose ne fonctionne pas
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Que s'est-il passé ?
+      description: Décrivez le problème et ce que vous attendiez.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes ou contexte
+      description: Quelle photo ou quel réglage, quel mode utilisé (Rapide, Précis, Formes CAO...).
+  - type: textarea
+    id: rapport
+    attributes:
+      label: Rapport
+      description: "Dans l'application, menu Aide › Signaler un problème..., puis glissez ici le zip généré (il est anonymisé : chemins, noms d'utilisateur et d'ordinateur, adresses réseau masqués)."
